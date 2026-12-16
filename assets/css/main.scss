@@ -6,3 +6,10 @@
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+// On desktop-size screens, let tables fill the page width.
+// Phones keep the theme's sideways-scrolling tables.
+@include breakpoint($large) {
+  .page__content table { display: table; }
+  .page__content td:first-child { white-space: nowrap; } // keep CVE IDs on one line
+}
