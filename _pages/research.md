@@ -3,6 +3,7 @@ layout: single
 title: Research
 permalink: /cve/
 author_profile: true
+classes: wide
 ---
 
 I enjoy finding novel vulnerabilities in software. Below are some of the things I have found and reported.
