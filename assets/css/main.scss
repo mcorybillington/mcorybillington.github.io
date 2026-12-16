@@ -13,3 +13,6 @@
   .page__content table { display: table; }
   .page__content td:first-child { white-space: nowrap; } // keep CVE IDs on one line
 }
+
+.page__content a { color: #8a5a2b; }       // warm brown that fits dirt's beige footer
+.page__content a:hover { color: #5c3b1c; }
