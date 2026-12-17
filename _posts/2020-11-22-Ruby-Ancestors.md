@@ -1,6 +1,7 @@
 ---
 title: Using Ruby ancestors to Execute Code via the String class
-layout: posts 
+tags: [Ruby]
+excerpt: "Essentially, it made me wonder if you could do the same thing in ruby, and you definitely can (at least the accessing other methods part)."
 ---
 ## tldr/oneliner
 `ruby -e '"".class.ancestors[3].system("cat /etc/passwd")'`
@@ -47,6 +48,8 @@ somestring.class.ancestors[3].system("cat /etc/passwd");
 ## PoC
 <figure class="image">
     <figcaption>Demo</figcaption>
-    <img src="/assets/images/ruby-classes.gif" width="40%"/>
+    <video aria-label="Ruby ancestors demo" autoplay muted loop playsinline controls preload="metadata">
+      <source type="video/mp4" src="/assets/videos/ruby-classes.mp4">
+    </video>
 </figure>
 So, just a fun learning experience for me on how you can access things in unique ways in Ruby!

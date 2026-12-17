@@ -16,3 +16,38 @@
 
 .page__content a { color: #8a5a2b; }       // warm brown that fits dirt's beige footer
 .page__content a:hover { color: #5c3b1c; }
+
+// Line table entries up from the top so rows are easier to scan
+.page__content td { vertical-align: top; }
+
+// Demo videos fit the content width
+.page__content video { width: 100%; height: auto; }
+
+// Wrap long one-liners (Notes) instead of cutting them off; they still copy as one line
+.language-powershell, .language-bash, .language-php {
+  pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+// Let a long table of contents scroll on its own
+@include breakpoint($large) {
+  .sidebar__right.sticky .toc { max-height: calc(100vh - 4em); overflow-y: auto; }
+}
+
+// Copy buttons on code blocks (Notes)
+.has-copy {
+  position: relative;
+  pre.highlight > code { padding-right: 4.5em !important; } // keep text clear of the button
+}
+.copy-code {
+  position: absolute;
+  top: 0.6em;
+  right: 0.6em;
+  padding: 0.2em 0.6em;
+  font-size: 0.7em;
+  color: #e8dcc0;
+  background: #3a322a;
+  border: 1px solid #6b5d4d;
+  border-radius: 4px;
+  cursor: pointer;
+  &:hover, &:focus { background: #544838; }
+}

@@ -3,6 +3,7 @@ layout: single
 title: About
 permalink: /about/
 author_profile: true
+description: "I'm mostly interested in web application security, but dabble in a bit of everything."
 ---
 
 I'm mostly interested in web application security, but dabble in a bit of everything.

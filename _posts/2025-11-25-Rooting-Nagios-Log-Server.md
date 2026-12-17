@@ -1,6 +1,7 @@
 ---
 title: CVE-2025-34322 and CVE-2025-34323 - Rooting Nagios Log Server with AI! Just kidding, not really... Just an AI adjacent command injection.
-layout: posts
+tags: [Nagios, CVE]
+excerpt: "I did a quick glance over Nagios Log server a couple months ago and wanted to share two vulnerabilities I reported."
 ---
 ## Overview
 

@@ -1,6 +1,7 @@
 ---
 title: Double Pivoting using SSH and Proxychains4
-layout: posts 
+tags: [SSH, Pivoting]
+excerpt: "At some point, you may run into a situation where you find a vulnerable machine and it has access to a internal network. Well, how do you access that network?"
 ---
 ## TL;DR
 Just go to the [Demo](#demo)  
@@ -20,7 +21,7 @@ Machines in my lab are as follows:
 
 This is what my lab environment looks like. Green identifies allowed paths, red identifies paths that are blocked via local `ufw` firewall rules on each box.
 <figure class="image">
-    <img src="/assets/images/proxychains-diagram.png" width="60%"/>
+    <img src="/assets/images/proxychains-diagram.png" alt="Network diagram: attack reaches jumpbox1, jumpbox1 reaches jumpbox2 and jumpbox2 reaches destbox, with all other paths blocked" width="60%"/>
 </figure>
 
 You can use your imagination on what `jumpbox1.local`, `jumpbox2.local`, and `destbox.local` are... Webserver, fileserver, privileged workstation, DC. Important thing to know is:
@@ -100,7 +101,7 @@ And voila! We can talk to `destbox.local` through two tunnels/proxies.
 ## Demo
 
 
-<video width="500" height="300" controls>
+<video aria-label="Double pivot demo" width="500" height="300" controls>
   <source type="video/mp4" src="/assets/videos/proxychains-demo.mp4">
 </video>
 
@@ -125,6 +126,6 @@ And from here, you'd do the rest as shown in [part 2 from above](#but-we-still-c
 
 ## Demo Round 2
 
-<video width="500" height="300" controls>
+<video aria-label="Double pivot demo using reverse tunneling" width="500" height="300" controls>
   <source type="video/mp4" src="/assets/videos/proxychains-reverse.mp4">
 </video>

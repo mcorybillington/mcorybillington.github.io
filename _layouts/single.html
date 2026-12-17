@@ -49,7 +49,7 @@ layout: default
           <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
         {% endif %}
         {% include page__taxonomy.html %}
-        {% include page__date.html %}
+        {% if page.last_modified_at or page.show_date != true %}{% include page__date.html %}{% endif %}
       </footer>
 
       {% if page.share %}{% include social-share.html %}{% endif %}
@@ -62,28 +62,19 @@ layout: default
     {% endif %}
   </article>
 
-  {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
+  {% comment %}<!-- related posts: others sharing this post's first tag (the product/topic) -->{% endcomment %}
+  {% if page.id and page.related and page.tags[0] %}
+    {% assign topic = page.tags[0] %}
+    {% assign related = site.tags[topic] | where_exp: "item", "item.url != page.url" %}
+    {% if related.size > 0 %}
+      <div class="page__related">
+        <h4 class="page__related-title">More on {{ page.tags[0] }}</h4>
+        <ul>
+          {% for post in related %}
+            <li><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></li>
+          {% endfor %}
+        </ul>
       </div>
-    </div>
-  {% comment %}<!-- otherwise show recent posts if no related when `related: true` -->{% endcomment %}
-  {% elsif page.id and page.related %}
-    <div class="page__related">
-      <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      <div class="grid__wrapper">
-        {% for post in site.posts limit:4 %}
-          {% if post.id == page.id %}
-            {% continue %}
-          {% endif %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
-      </div>
-    </div>
+    {% endif %}
   {% endif %}
 </div>

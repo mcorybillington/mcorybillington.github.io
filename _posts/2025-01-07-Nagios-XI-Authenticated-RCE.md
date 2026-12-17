@@ -1,6 +1,7 @@
 ---
 title: CVE-2024-13986 - Nagios XI Authenticated Arbitrary File Upload + Path Traversal leads to Remote Code Execution
-layout: posts
+tags: [Nagios, CVE]
+excerpt: "I discovered the ability to upload arbitrary files through some functionality in the application for uploading mibs configurations."
 ---
 ## Overview
 I recently noticed quite a few folks recently looked at Nagios XI. Some even pulled the obfuscated stuff apart which I thought was really awesome! I still need to wrap my head around that and actually try it sometime. For these vulns, I stuck to the plainly visible stuff along with some help from one of my favorite tools [pspy](https://github.com/DominicBreuker/pspy).
