@@ -51,3 +51,18 @@
   cursor: pointer;
   &:hover, &:focus { background: #544838; }
 }
+
+// Terminal-style label above the featured posts on the homepage
+.featured-label {
+  margin: 2em 0 0.75em;
+  font-weight: normal;
+  code {
+    display: inline-block;
+    padding: 0.5em 0.9em;
+    font-size: 0.8em;
+    color: #e8dcc0;
+    background: #231e18;
+    border-radius: 4px;
+    &::before { content: "$ "; color: #a89880; }
+  }
+}

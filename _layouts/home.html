@@ -5,6 +5,19 @@ author_profile: true
 
 {{ content }}
 
+{% comment %}Posts with "featured: true" in their front matter, first page only{% endcomment %}
+{% if page.url == "/" or page.url == "/index.html" %}
+  {% assign featured = site.posts | where: "featured", true %}
+  {% if featured.size > 0 %}
+    <h3 class="featured-label"><code>top -b -n 1 -o %CPU | head -n 10 | tail -n 4</code></h3>
+    <ul class="featured-posts">
+      {% for post in featured %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}
+
 <h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
 
 {% if paginator %}

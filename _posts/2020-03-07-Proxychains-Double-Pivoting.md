@@ -2,6 +2,7 @@
 title: Double Pivoting using SSH and Proxychains4
 tags: [SSH, Pivoting]
 excerpt: "At some point, you may run into a situation where you find a vulnerable machine and it has access to a internal network. Well, how do you access that network?"
+featured: true
 ---
 ## TL;DR
 Just go to the [Demo](#demo)  
